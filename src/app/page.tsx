@@ -4,6 +4,12 @@ import MobileNavigation from "@/component/layout/MobileNavigation";
 import Navbar from "@/component/layout/Navbar";
 import RightSidebar from "@/component/layout/RightSidebar";
 import Sidebar from "@/component/layout/Sidebar";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Home | MyVerse",
+  description: "Discover creative work and connect with artists on MyVerse.",
+};
 
 export default function HomePage() {
   return (
