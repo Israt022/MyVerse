@@ -3,6 +3,7 @@ import {
   PlusSquare,
   Bell,
   UserRound,
+  LogIn,
 } from "lucide-react";
 
 import { Button } from "@heroui/react";
@@ -60,6 +61,12 @@ export default function Navbar() {
             <PlusSquare size={17} />
             Create
           </Button>
+          <button className="flex gap-1 text-lg font-light">
+            <span>
+              Sign in
+            </span>
+            <LogIn />
+          </button>
 
           <button
             aria-label="Search"
