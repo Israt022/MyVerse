@@ -1,0 +1,114 @@
+"use client";
+
+import { useEffect } from "react";
+import { X } from "lucide-react";
+
+type AuthModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      {/* Overlay */}
+      <button
+        type="button"
+        aria-label="Close modal"
+        onClick={onClose}
+        className="absolute inset-0 cursor-default bg-black/50 backdrop-blur-sm"
+      />
+
+      {/* Modal */}
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="auth-modal-title"
+        className="relative z-10 w-full max-w-md rounded-2xl border border-border bg-background p-6 shadow-xl"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-4 top-4 rounded-full p-2 text-muted transition-colors hover:bg-surface-secondary hover:text-foreground"
+        >
+          <X size={20} />
+        </button>
+
+        <div className="mb-6 text-center">
+          <h2
+            id="auth-modal-title"
+            className="text-2xl font-semibold"
+          >
+            Welcome to MyVerse
+          </h2>
+
+          <p className="mt-2 text-sm text-muted">
+            Sign in to connect with creative minds.
+          </p>
+        </div>
+
+        <form className="space-y-4">
+          <div className="space-y-2">
+            <label htmlFor="email" className="text-sm font-medium">
+              Email address
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              className="w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-[#7656D6]"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="password" className="text-sm font-medium">
+              Password
+            </label>
+
+            <input
+              id="password"
+              type="password"
+              placeholder="Enter your password"
+              className="w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-[#7656D6]"
+            />
+          </div>
+
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-[#7656D6] py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            Sign In
+          </button>
+        </form>
+
+        <p className="mt-5 text-center text-sm text-muted">
+          Don't have an account?{" "}
+          <button
+            type="button"
+            className="font-semibold text-[#7656D6] hover:underline"
+          >
+            Sign Up
+          </button>
+        </p>
+      </div>
+    </div>
+  );
+}
