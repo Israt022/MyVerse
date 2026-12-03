@@ -19,19 +19,10 @@ export default function Navbar() {
   return (
     <>
       <header
-        className="
-        sticky top-0 z-50 w-full
-        border-b border-border
-        bg-background
-      "
+        className="sticky top-0 z-50 w-full border-b border-border bg-background"
       >
         <div
-          className="
-          mx-auto flex h-[60px] max-w-[1440px]
-          items-center justify-between gap-3 px-3
-          md:h-[72px] md:px-5
-          xl:px-8
-        "
+          className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between gap-3 px-3 md:h-[72px] md:px-5 xl:px-8"
         >
           {/* Logo */}
           <div className="shrink-0 text-xl font-bold">
@@ -40,22 +31,14 @@ export default function Navbar() {
 
           {/* Search */}
           <div
-            className="
-            hidden h-10 max-w-[440px] flex-1
-            items-center gap-2 rounded-full
-            border border-border px-4
-            md:flex
-          "
+            className="hidden h-10 max-w-[440px] flex-1 items-center gap-2 rounded-full border border-border px-4 md:flex"
           >
             <Search size={18} className="text-muted" />
 
             <input
               type="text"
               placeholder="Search artists, posts..."
-              className="
-              w-full bg-transparent text-sm
-              outline-none placeholder:text-muted
-            "
+              className="w-full bg-transparent text-sm outline-none placeholder:text-muted"
             />
           </div>
 
