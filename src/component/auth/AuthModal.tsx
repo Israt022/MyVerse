@@ -7,6 +7,8 @@ type AuthModalProps = {
   isOpen: boolean;
   onClose: () => void;
 };
+import {Button} from "@heroui/react";
+import {Icon} from "@iconify/react";
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   useEffect(() => {
@@ -98,6 +100,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
             Sign In
           </button>
         </form>
+        <Button className="w-full mt-2" variant="tertiary">
+          <Icon icon="devicon:google" />
+          Sign in with Google
+        </Button>
 
         <p className="mt-5 text-center text-sm text-muted">
           Don't have an account?{" "}
