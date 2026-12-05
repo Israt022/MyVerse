@@ -68,6 +68,7 @@ export default function SignUpPage() {
                                 placeholder="Enter your full name"
                                 variant="secondary"
                                 required
+                                className="w-full"
                             />
                         </div>
 
@@ -85,6 +86,7 @@ export default function SignUpPage() {
                                 placeholder="Enter your email"
                                 variant="secondary"
                                 required
+                                className="w-full"
                             />
                         </div>
 
@@ -102,6 +104,7 @@ export default function SignUpPage() {
                                 placeholder="Create a password"
                                 variant="secondary"
                                 required
+                                className="w-full"
                             />
                         </div>
 
