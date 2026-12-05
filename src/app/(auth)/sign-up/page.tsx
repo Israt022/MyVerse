@@ -1,7 +1,15 @@
+"use client";
 
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
-import { Button, Input } from "@heroui/react";
+import {
+    Button,
+    DatePicker,
+    DateField,
+    Calendar,
+    Label,
+    Input
+} from "@heroui/react";
 
 export default function SignUpPage() {
     return (
@@ -89,21 +97,60 @@ export default function SignUpPage() {
                             />
                         </div>
 
+
                         {/* Date of Birth */}
                         <div className="space-y-2">
-                            <label htmlFor="dateOfBirth" className="block text-sm font-semibold">
+                            <label className="block text-sm font-semibold">
                                 Date of Birth
                             </label>
-                            <Input
-                                id="dateOfBirth"
-                                name="dateOfBirth"
-                                type="date"
-                                autoComplete="bday"
-                                fullWidth
-                                className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
-                                required
-                            />
+
+                            <DatePicker className="w-full">
+                                <DateField.Group className="h-12 w-full rounded-xl border border-border bg-background px-4 shadow-sm">
+                                    <DateField.Input>
+                                        {(segment) => (
+                                            <DateField.Segment segment={segment} />
+                                        )}
+                                    </DateField.Input>
+
+                                    <DateField.Suffix>
+                                        <DatePicker.Trigger>
+                                            <DatePicker.TriggerIndicator />
+                                        </DatePicker.Trigger>
+                                    </DateField.Suffix>
+                                </DateField.Group>
+
+                                <DatePicker.Popover>
+                                    <Calendar aria-label="Select your date of birth">
+                                        <Calendar.Header>
+                                            <Calendar.YearPickerTrigger>
+                                                <Calendar.YearPickerTriggerHeading />
+                                                <Calendar.YearPickerTriggerIndicator />
+                                            </Calendar.YearPickerTrigger>
+
+                                            <Calendar.NavButton slot="previous" />
+                                            <Calendar.NavButton slot="next" />
+                                        </Calendar.Header>
+
+                                        <Calendar.Grid>
+                                            <Calendar.GridHeader>
+                                                {(day) => (
+                                                    <Calendar.HeaderCell>
+                                                        {day}
+                                                    </Calendar.HeaderCell>
+                                                )}
+                                            </Calendar.GridHeader>
+
+                                            <Calendar.GridBody>
+                                                {(date) => (
+                                                    <Calendar.Cell date={date} />
+                                                )}
+                                            </Calendar.GridBody>
+                                        </Calendar.Grid>
+                                    </Calendar>
+                                </DatePicker.Popover>
+                            </DatePicker>
                         </div>
+
 
                         {/* Password */}
                         <div className="space-y-2">
