@@ -1,0 +1,135 @@
+
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { Button, Input } from "@heroui/react";
+
+export default function SignUpPage() {
+    return (
+        <main className="grid min-h-screen lg:grid-cols-2">
+            {/* Left - Visual Section */}
+            <section className="relative hidden overflow-hidden bg-[#7656D6] px-10 py-16 text-white lg:flex lg:flex-col lg:items-center lg:justify-center xl:px-20">
+                <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
+                <div className="absolute -bottom-24 -right-20 h-80 w-80 rounded-full bg-black/10 blur-3xl" />
+
+                <div className="relative z-10 mx-auto max-w-md text-center">
+                    <div className="mb-8 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white/15">
+                        <Sparkles size={28} />
+                    </div>
+
+                    <h1 className="text-4xl font-bold leading-tight xl:text-5xl">
+                        Your creativity deserves a place.
+                    </h1>
+
+                    <p className="mt-5 text-base leading-7 text-white/80">
+                        Join a community where artists share their work, discover new
+                        inspiration, and connect through creativity.
+                    </p>
+
+                    <div className="mt-12 flex items-center justify-center gap-3">
+                        <div className="h-2 w-8 rounded-full bg-white" />
+                        <div className="h-2 w-2 rounded-full bg-white/40" />
+                        <div className="h-2 w-2 rounded-full bg-white/40" />
+                    </div>
+                </div>
+            </section>
+
+            {/* Right - Sign Up Form */}
+            <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-14 xl:px-20">
+                <div className="w-full max-w-md">
+                    <Link
+                        href="/"
+                        className="mb-10 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-[#7656D6]"
+                    >
+                        <ArrowLeft size={16} />
+                        Back to Home
+                    </Link>
+
+                    <div>
+                        <h2 className="text-3xl font-bold tracking-tight">
+                            Create your account
+                        </h2>
+                        <p className="mt-2 text-sm text-muted">
+                            Start sharing your creativity with the world.
+                        </p>
+                    </div>
+
+                    <form className="mt-8 space-y-5">
+                        <div>
+                            <label
+                                htmlFor="fullName"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Full Name
+                            </label>
+                            <Input
+                                id="fullName"
+                                name="fullName"
+                                type="text"
+                                placeholder="Enter your full name"
+                                variant="secondary"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="email"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Email Address
+                            </label>
+                            <Input
+                                id="email"
+                                name="email"
+                                type="email"
+                                placeholder="Enter your email"
+                                variant="secondary"
+                                required
+                            />
+                        </div>
+
+                        <div>
+                            <label
+                                htmlFor="password"
+                                className="mb-2 block text-sm font-medium"
+                            >
+                                Password
+                            </label>
+                            <Input
+                                id="password"
+                                name="password"
+                                type="password"
+                                placeholder="Create a password"
+                                variant="secondary"
+                                required
+                            />
+                        </div>
+
+                        <Button
+                            type="submit"
+                            className="w-full bg-[#7656D6] font-semibold text-white hover:bg-[#6545c5]"
+                        >
+                            Create Account
+                            <ArrowRight size={17} />
+                        </Button>
+                    </form>
+
+                    <p className="mt-6 text-center text-sm text-muted">
+                        Already have an account?{" "}
+                        <Link
+                            href="/"
+                            className="font-semibold text-[#7656D6] hover:underline"
+                        >
+                            Sign In
+                        </Link>
+                    </p>
+
+                    <p className="mt-10 text-center text-xs text-muted">
+                        By creating an account, you agree to our Terms of Service and
+                        Privacy Policy.
+                    </p>
+                </div>
+            </section>
+        </main>
+    );
+}

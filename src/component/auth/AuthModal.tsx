@@ -7,8 +7,9 @@ type AuthModalProps = {
   isOpen: boolean;
   onClose: () => void;
 };
-import {Button} from "@heroui/react";
-import {Icon} from "@iconify/react";
+import { Button } from "@heroui/react";
+import { Icon } from "@iconify/react";
+import Link from "next/link";
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   useEffect(() => {
@@ -107,12 +108,16 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
         <p className="mt-5 text-center text-sm text-muted">
           Don't have an account?{" "}
-          <button
-            type="button"
-            className="font-semibold text-[#7656D6] hover:underline"
+          <Link
+            href={'/sign-up'}
           >
-            Sign Up
-          </button>
+            <button
+              type="button"
+              className="font-semibold text-[#7656D6] hover:underline"
+            >
+              Sign Up
+            </button>
+          </Link>
         </p>
       </div>
     </div>
