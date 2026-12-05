@@ -10,6 +10,7 @@ import {
     Label,
     Input
 } from "@heroui/react";
+import { Icon } from "@iconify/react";
 
 export default function SignUpPage() {
     return (
@@ -178,6 +179,10 @@ export default function SignUpPage() {
                         </Button>
                     </form>
 
+                    <Button className="w-full mt-2" variant="tertiary">
+                        <Icon icon="devicon:google" />
+                        Sign in with Google
+                    </Button>
 
                     <p className="mt-6 text-center text-sm text-muted">
                         Already have an account?{" "}
