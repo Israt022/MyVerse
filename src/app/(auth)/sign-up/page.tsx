@@ -53,12 +53,11 @@ export default function SignUpPage() {
                         </p>
                     </div>
 
+
                     <form className="mt-8 space-y-5">
-                        <div>
-                            <label
-                                htmlFor="fullName"
-                                className="mb-2 block text-sm font-medium"
-                            >
+                        {/* Full Name */}
+                        <div className="space-y-2">
+                            <label htmlFor="fullName" className="block text-sm font-semibold">
                                 Full Name
                             </label>
                             <Input
@@ -66,17 +65,16 @@ export default function SignUpPage() {
                                 name="fullName"
                                 type="text"
                                 placeholder="Enter your full name"
-                                variant="secondary"
+                                autoComplete="name"
+                                fullWidth
+                                className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all placeholder:text-muted focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
                                 required
-                                className="w-full"
                             />
                         </div>
 
-                        <div>
-                            <label
-                                htmlFor="email"
-                                className="mb-2 block text-sm font-medium"
-                            >
+                        {/* Email */}
+                        <div className="space-y-2">
+                            <label htmlFor="email" className="block text-sm font-semibold">
                                 Email Address
                             </label>
                             <Input
@@ -84,17 +82,32 @@ export default function SignUpPage() {
                                 name="email"
                                 type="email"
                                 placeholder="Enter your email"
-                                variant="secondary"
+                                autoComplete="email"
+                                fullWidth
+                                className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all placeholder:text-muted focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
                                 required
-                                className="w-full"
                             />
                         </div>
 
-                        <div>
-                            <label
-                                htmlFor="password"
-                                className="mb-2 block text-sm font-medium"
-                            >
+                        {/* Date of Birth */}
+                        <div className="space-y-2">
+                            <label htmlFor="dateOfBirth" className="block text-sm font-semibold">
+                                Date of Birth
+                            </label>
+                            <Input
+                                id="dateOfBirth"
+                                name="dateOfBirth"
+                                type="date"
+                                autoComplete="bday"
+                                fullWidth
+                                className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
+                                required
+                            />
+                        </div>
+
+                        {/* Password */}
+                        <div className="space-y-2">
+                            <label htmlFor="password" className="block text-sm font-semibold">
                                 Password
                             </label>
                             <Input
@@ -102,20 +115,22 @@ export default function SignUpPage() {
                                 name="password"
                                 type="password"
                                 placeholder="Create a password"
-                                variant="secondary"
+                                autoComplete="new-password"
+                                fullWidth
+                                className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all placeholder:text-muted focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
                                 required
-                                className="w-full"
                             />
                         </div>
 
                         <Button
                             type="submit"
-                            className="w-full bg-[#7656D6] font-semibold text-white hover:bg-[#6545c5]"
+                            className="h-12 w-full rounded-xl bg-[#7656D6] font-semibold text-white transition-colors hover:bg-[#6545c5]"
                         >
                             Create Account
                             <ArrowRight size={17} />
                         </Button>
                     </form>
+
 
                     <p className="mt-6 text-center text-sm text-muted">
                         Already have an account?{" "}
