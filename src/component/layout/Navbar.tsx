@@ -59,6 +59,13 @@ export default function Navbar() {
               <span>Sign in</span>
               <LogIn size={18} />
             </button>
+            <Button
+              size="sm"
+              className="hidden md:flex bg-[#7656D6]"
+            >
+              <PlusSquare size={17} />
+              Get Started
+            </Button>
 
             <button
               aria-label="Search"
