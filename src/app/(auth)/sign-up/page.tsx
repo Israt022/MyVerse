@@ -16,7 +16,6 @@ import Image from "next/image";
 export default function SignUpPage() {
     return (
         <main className="grid min-h-screen lg:grid-cols-2">
-
             {/* Left - Visual Section */}
             <section className="relative hidden min-h-screen overflow-hidden bg-[#100B24] text-white lg:flex lg:flex-col lg:items-center lg:justify-center">
 
@@ -73,27 +72,57 @@ export default function SignUpPage() {
 
 
             {/* Right - Sign Up Form */}
-            <section className="flex items-center justify-center px-5 py-10 sm:px-10 lg:px-14 xl:px-20">
-                <div className="w-full max-w-md">
+            <section className="flex items-center justify-center bg-background px-5 py-12 sm:px-10 lg:px-14 xl:px-20">
+                <div className="w-full max-w-[440px]">
+
+                    {/* Back Link */}
                     <Link
                         href="/"
-                        className="mb-10 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-[#7656D6]"
+                        className="mb-9 inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-[#7656D6]"
                     >
                         <ArrowLeft size={16} />
                         Back to Home
                     </Link>
 
-                    <div>
-                        <h2 className="text-3xl font-bold tracking-tight">
+                    {/* Heading */}
+                    <div className="mb-7">
+                        <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#7656D6]/10 px-3 py-1.5 text-xs font-semibold text-[#7656D6]">
+                            <Sparkles size={14} />
+                            JOIN THE CREATIVE COMMUNITY
+                        </div>
+
+                        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
                             Create your account
                         </h2>
-                        <p className="mt-2 text-sm text-muted">
-                            Start sharing your creativity with the world.
+
+                        <p className="mt-3 text-sm leading-6 text-muted">
+                            Discover inspiration, share your creativity, and connect
+                            with artists around the world.
                         </p>
                     </div>
 
+                    {/* Google Signup */}
+                    <Button
+                        type="button"
+                        variant="secondary"
+                        className="h-12 w-full rounded-xl border border-border bg-background font-medium"
+                    >
+                        <Icon icon="devicon:google" width="19" />
+                        Continue with Google
+                    </Button>
 
-                    <form className="mt-8 space-y-5">
+                    {/* Divider */}
+                    <div className="my-6 flex items-center gap-4">
+                        <div className="h-px flex-1 bg-border" />
+                        <span className="text-xs font-medium text-muted">
+                            OR SIGN UP WITH EMAIL
+                        </span>
+                        <div className="h-px flex-1 bg-border" />
+                    </div>
+
+                    {/* Form */}
+                    <form className="space-y-5">
+
                         {/* Full Name */}
                         <div className="space-y-2">
                             <label htmlFor="fullName" className="block text-sm font-semibold">
@@ -127,7 +156,6 @@ export default function SignUpPage() {
                                 required
                             />
                         </div>
-
 
                         {/* Date of Birth */}
                         <div className="space-y-2">
@@ -182,7 +210,6 @@ export default function SignUpPage() {
                             </DatePicker>
                         </div>
 
-
                         {/* Password */}
                         <div className="space-y-2">
                             <label htmlFor="password" className="block text-sm font-semibold">
@@ -198,23 +225,23 @@ export default function SignUpPage() {
                                 className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all placeholder:text-muted focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
                                 required
                             />
+                            <p className="text-xs text-muted">
+                                Use at least 8 characters for a secure password.
+                            </p>
                         </div>
 
+                        {/* Submit */}
                         <Button
                             type="submit"
-                            className="h-12 w-full rounded-xl bg-[#7656D6] font-semibold text-white transition-colors hover:bg-[#6545c5]"
+                            className="h-12 w-full rounded-xl bg-[#7656D6] font-semibold text-white shadow-sm transition-all hover:bg-[#6545c5] hover:shadow-md"
                         >
                             Create Account
                             <ArrowRight size={17} />
                         </Button>
                     </form>
 
-                    <Button className="w-full mt-2" variant="tertiary">
-                        <Icon icon="devicon:google" />
-                        Sign in with Google
-                    </Button>
-
-                    <p className="mt-6 text-center text-sm text-muted">
+                    {/* Sign In */}
+                    <p className="mt-7 text-center text-sm text-muted">
                         Already have an account?{" "}
                         <Link
                             href="/"
@@ -224,12 +251,20 @@ export default function SignUpPage() {
                         </Link>
                     </p>
 
-                    <p className="mt-10 text-center text-xs text-muted">
-                        By creating an account, you agree to our Terms of Service and
-                        Privacy Policy.
+                    {/* Terms */}
+                    <p className="mt-8 text-center text-xs leading-5 text-muted">
+                        By creating an account, you agree to our{" "}
+                        <Link href="/terms" className="font-medium text-foreground hover:text-[#7656D6]">
+                            Terms of Service
+                        </Link>{" "}
+                        and{" "}
+                        <Link href="/privacy" className="font-medium text-foreground hover:text-[#7656D6]">
+                            Privacy Policy
+                        </Link>.
                     </p>
                 </div>
             </section>
+
         </main>
     );
 }
