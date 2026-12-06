@@ -7,11 +7,13 @@ import {
   Bell,
   UserRound,
   LogIn,
+  UserPlus,
 } from "lucide-react";
 
 import { Button } from "@heroui/react";
 import Logo from "../shared/Logo";
 import AuthModal from "../auth/AuthModal";
+import Link from "next/link";
 
 export default function Navbar() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
@@ -59,13 +61,14 @@ export default function Navbar() {
               <span>Sign in</span>
               <LogIn size={18} />
             </button>
-            <Button
-              size="sm"
-              className="hidden md:flex bg-[#7656D6]"
-            >
-              <PlusSquare size={17} />
-              Get Started
-            </Button>
+            <Link href="/sign-up">
+              <button
+                className="hidden md:flex bg-black py-2 flex items-center justify-center gap-2 px-4 text-white rounded-md"
+              >
+                <UserPlus size={17} />
+                Get Started
+              </button>
+            </Link>
 
             <button
               aria-label="Search"
