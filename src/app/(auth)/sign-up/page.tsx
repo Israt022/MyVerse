@@ -11,6 +11,7 @@ import {
     Input
 } from "@heroui/react";
 import { Icon } from "@iconify/react";
+import Image from "next/image";
 
 export default function SignUpPage() {
     return (
@@ -25,14 +26,14 @@ export default function SignUpPage() {
                         <Sparkles size={28} />
                     </div>
 
-                    <h1 className="text-4xl font-bold leading-tight xl:text-5xl">
-                        Your creativity deserves a place.
-                    </h1>
-
-                    <p className="mt-5 text-base leading-7 text-white/80">
-                        Join a community where artists share their work, discover new
-                        inspiration, and connect through creativity.
-                    </p>
+                    <Image
+                        src="/images/signup-illustration.png"
+                        alt="Creative artist working on a laptop"
+                        width={650}
+                        height={650}
+                        priority
+                        className="h-auto w-full max-w-[520px] object-contain"
+                    />
 
                     <div className="mt-12 flex items-center justify-center gap-3">
                         <div className="h-2 w-8 rounded-full bg-white" />
