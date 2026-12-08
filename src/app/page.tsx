@@ -1,4 +1,5 @@
 import FeedList from "@/component/feed/FeedList";
+import GuestHome from "@/component/home/GuestHome";
 import MainLayout from "@/component/layout/MainLayout";
 import MobileNavigation from "@/component/layout/MobileNavigation";
 import Navbar from "@/component/layout/Navbar";
@@ -17,7 +18,7 @@ export default function HomePage() {
 
       <Navbar />
 
-      <MainLayout>
+      {/* <MainLayout>
         <Sidebar />
 
         <main className="min-w-0 pb-24 md:pb-8">
@@ -27,8 +28,8 @@ export default function HomePage() {
         <RightSidebar />
       </MainLayout>
 
-      <MobileNavigation />
-
+      <MobileNavigation /> */}
+      <GuestHome />
     </div>
   );
 }
