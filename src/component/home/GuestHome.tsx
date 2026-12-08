@@ -297,9 +297,10 @@ export default function GuestHome() {
                         </p>
                         <Link
                             href="/sign-up"
-                            className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-[#211641] transition hover:bg-white/90"
+                            className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold transition hover:bg-white/90"
                         >
-                            Get started <ArrowRight size={17} />
+                            <span className="text-[#211641]">Get started</span>
+                            <ArrowRight size={17} className="text-[#211641]" />
                         </Link>
                     </div>
                 </div>
