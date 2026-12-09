@@ -8,6 +8,7 @@ import {
   UserRound,
   LogIn,
   UserPlus,
+  LogOut,
 } from "lucide-react";
 
 import { Button } from "@heroui/react";
@@ -15,12 +16,24 @@ import Logo from "../shared/Logo";
 import AuthModal from "../auth/AuthModal";
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 export default function Navbar() {
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
   const { data: session } = authClient.useSession();
   const user = session?.user;
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    try {
+      await authClient.signOut();
+      router.replace("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
+  };
 
   return (
     <>
@@ -98,6 +111,15 @@ export default function Navbar() {
                   className="rounded-full p-2 transition-colors hover:bg-surface-secondary"
                 >
                   <UserRound size={20} />
+                </button>
+                {/* Logout */}
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium text-muted transition-colors hover:border-danger/30 hover:bg-danger/10 hover:text-danger"
+                >
+                  <LogOut size={18} />
+                  <span>Logout</span>
                 </button>
               </div>
             </>
