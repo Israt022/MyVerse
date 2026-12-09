@@ -12,8 +12,28 @@ import {
 } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
+import { useState } from "react";
+import { signIn } from "@/lib/auth-client";
 
 export default function SignUpPage() {
+    const [errors, setErrors] = useState<{
+        general?: string;
+    }>({});
+    const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+    const handleGoogleSignIn = async () => {
+        setIsGoogleLoading(true);
+        try {
+            // Better Auth handles the OAuth redirect automatically.
+            // After Google auth, the user is redirected back to callbackURL.
+            await signIn.social({
+                provider: "google",
+                callbackURL: "/",
+            });
+        } catch {
+            setErrors({ general: "Google sign-in failed. Please try again." });
+            setIsGoogleLoading(false);
+        }
+    };
     return (
         <main className="grid min-h-screen lg:grid-cols-2">
             {/* Left - Visual Section */}
@@ -101,15 +121,41 @@ export default function SignUpPage() {
                         </p>
                     </div>
 
+                    {/* Google sign-in */}
+                    <button
+                        id="signup-google"
+                        type="button"
+                        className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-background font-medium transition-colors hover:bg-surface-secondary disabled:cursor-not-allowed disabled:opacity-60"
+                        onClick={handleGoogleSignIn}
+                        disabled={isGoogleLoading}
+                    >
+                        {isGoogleLoading ? (
+                            <>
+                                <span
+                                    className="spinner"
+                                    style={{
+                                        borderTopColor: "var(--color-brand-500)",
+                                        borderColor: "var(--color-border)",
+                                    }}
+                                />
+                                Redirecting to Google…
+                            </>
+                        ) : (
+                            <>
+                                <Icon icon="devicon:google" width="19" />
+                                Continue with Google
+                            </>
+                        )}
+                    </button>
                     {/* Google Signup */}
-                    <Button
+                    {/* <Button
                         type="button"
                         variant="secondary"
                         className="h-12 w-full rounded-xl border border-border bg-background font-medium"
                     >
                         <Icon icon="devicon:google" width="19" />
                         Continue with Google
-                    </Button>
+                    </Button> */}
 
                     {/* Divider */}
                     <div className="my-6 flex items-center gap-4">
