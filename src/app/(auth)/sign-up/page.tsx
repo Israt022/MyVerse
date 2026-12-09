@@ -13,13 +13,103 @@ import {
 import { Icon } from "@iconify/react";
 import Image from "next/image";
 import { useState } from "react";
-import { signIn } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import { signUp, signIn } from "@/lib/auth-client";
+
 
 export default function SignUpPage() {
+    const router = useRouter();
+
+    const [form, setForm] = useState({
+        name: "",
+        email: "",
+        dateOfBirth: "",
+        password: "",
+    });
+
     const [errors, setErrors] = useState<{
         general?: string;
+        name?: string;
+        email?: string;
+        dateOfBirth?: string;
+        password?: string;
     }>({});
+
+    const [isSubmitting, setIsSubmitting] = useState(false);
+
     const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const { name, value } = e.target;
+
+        setForm((prev) => ({
+            ...prev,
+            [name]: value,
+        }));
+
+        setErrors((prev) => ({
+            ...prev,
+            [name]: undefined,
+            general: undefined,
+        }));
+    };
+
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const newErrors: typeof errors = {};
+
+        if (!form.name.trim()) {
+            newErrors.name = "Full name is required.";
+        }
+
+        if (!form.email.trim()) {
+            newErrors.email = "Email is required.";
+        }
+        if (!form.dateOfBirth) {
+            newErrors.dateOfBirth = "Date of birth is required.";
+        }
+
+        if (form.password.length < 8) {
+            newErrors.password = "Password must be at least 8 characters.";
+        }
+
+        if (Object.keys(newErrors).length > 0) {
+            setErrors(newErrors);
+            return;
+        }
+
+        setIsSubmitting(true);
+        setErrors({});
+
+        try {
+            const { error } = await signUp.email({
+                name: form.name.trim(),
+                email: form.email.trim().toLowerCase(),
+                password: form.password,
+                dateOfBirth: form.dateOfBirth,
+                callbackURL: "/",
+            } as Parameters<typeof signUp.email>[0] & { dateOfBirth: string });
+
+            if (error) {
+                setErrors({
+                    general: error.message || "Registration failed. Please try again.",
+                });
+                return;
+            }
+
+            router.push("/");
+            router.refresh();
+
+        } catch (error) {
+            setErrors({
+                general: "Something went wrong. Please try again.",
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
+    };
     const handleGoogleSignIn = async () => {
         setIsGoogleLoading(true);
         try {
@@ -147,6 +237,11 @@ export default function SignUpPage() {
                             </>
                         )}
                     </button>
+                    {errors.general && (
+                        <p className="rounded-lg bg-danger/10 p-3 text-sm text-danger">
+                            {errors.general}
+                        </p>
+                    )}
                     {/* Google Signup */}
                     {/* <Button
                         type="button"
@@ -167,7 +262,7 @@ export default function SignUpPage() {
                     </div>
 
                     {/* Form */}
-                    <form className="space-y-5">
+                    <form onSubmit={handleSubmit} className="space-y-5">
 
                         {/* Full Name */}
                         <div className="space-y-2">
@@ -176,14 +271,20 @@ export default function SignUpPage() {
                             </label>
                             <Input
                                 id="fullName"
-                                name="fullName"
+                                name="name"
                                 type="text"
                                 placeholder="Enter your full name"
                                 autoComplete="name"
                                 fullWidth
                                 className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all placeholder:text-muted focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
                                 required
+                                value={form.name}
+                                onChange={handleChange}
+                                disabled={isSubmitting}
                             />
+                            {errors.name && (
+                                <p className="text-sm text-danger">{errors.name}</p>
+                            )}
                         </div>
 
                         {/* Email */}
@@ -200,7 +301,13 @@ export default function SignUpPage() {
                                 fullWidth
                                 className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all placeholder:text-muted focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
                                 required
+                                value={form.email}
+                                onChange={handleChange}
+                                disabled={isSubmitting}
                             />
+                            {errors.email && (
+                                <p className="text-sm text-danger">{errors.email}</p>
+                            )}
                         </div>
 
                         {/* Date of Birth */}
@@ -209,7 +316,15 @@ export default function SignUpPage() {
                                 Date of Birth
                             </label>
 
-                            <DatePicker className="w-full">
+                            <DatePicker
+                                className="w-full"
+                                onChange={(date) =>
+                                    setForm((prev) => ({
+                                        ...prev,
+                                        dateOfBirth: date ? date.toString() : "",
+                                    }))
+                                }
+                            >
                                 <DateField.Group className="h-12 w-full rounded-xl border border-border bg-background px-4 shadow-sm">
                                     <DateField.Input>
                                         {(segment) => (
@@ -270,7 +385,13 @@ export default function SignUpPage() {
                                 fullWidth
                                 className="h-12 w-full rounded-xl border border-border bg-background px-4 text-sm shadow-sm transition-all placeholder:text-muted focus:border-[#7656D6] focus:ring-2 focus:ring-[#7656D6]/15"
                                 required
+                                value={form.password}
+                                onChange={handleChange}
+                                disabled={isSubmitting}
                             />
+                            {errors.password && (
+                                <p className="text-sm text-danger">{errors.password}</p>
+                            )}
                             <p className="text-xs text-muted">
                                 Use at least 8 characters for a secure password.
                             </p>
@@ -279,10 +400,11 @@ export default function SignUpPage() {
                         {/* Submit */}
                         <Button
                             type="submit"
-                            className="h-12 w-full rounded-xl bg-[#7656D6] font-semibold text-white shadow-sm transition-all hover:bg-[#6545c5] hover:shadow-md"
+                            isDisabled={isSubmitting}
+                            className="h-12 w-full rounded-xl bg-[#7656D6] font-semibold text-white shadow-sm transition-all hover:bg-[#6545c5]"
                         >
-                            Create Account
-                            <ArrowRight size={17} />
+                            {isSubmitting ? "Creating account..." : "Create Account"}
+                            {!isSubmitting && <ArrowRight size={17} />}
                         </Button>
                     </form>
 
