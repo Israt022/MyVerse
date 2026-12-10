@@ -1,4 +1,5 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import HomeContent from "@/component/home/HomeContent";
 
 export const metadata: Metadata = {
   title: "Home | MyVerse",
@@ -6,10 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return (
-    <div className="min-h-screen bg-background text-foreground">
-
-      
-    </div>
-  );
+  return <HomeContent />;
 }
