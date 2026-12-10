@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 
 type AuthModalProps = {
@@ -10,6 +10,7 @@ type AuthModalProps = {
 import { Button } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
+import { signIn } from "@/lib/auth-client";
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   useEffect(() => {
@@ -27,6 +28,22 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
+
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const handleGoogleSignIn = async () => {
+    setIsGoogleLoading(true);
+    try {
+      // Better Auth handles the OAuth redirect automatically.
+      // After Google auth, the user is redirected back to callbackURL.
+      await signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+    } catch {
+      // setErrors({ general: "Google sign-in failed. Please try again." });
+      setIsGoogleLoading(false);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
