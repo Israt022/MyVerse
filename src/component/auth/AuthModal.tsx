@@ -85,7 +85,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
           </p>
         </div>
 
-        <form className="space-y-4">
+        <form className="space-y-4 mb-2">
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm font-medium">
               Email address
