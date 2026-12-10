@@ -13,6 +13,8 @@ import Link from "next/link";
 import { signIn } from "@/lib/auth-client";
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -29,7 +31,6 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
   if (!isOpen) return null;
 
-  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const handleGoogleSignIn = async () => {
     setIsGoogleLoading(true);
     try {
@@ -118,10 +119,32 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
             Sign In
           </button>
         </form>
-        <Button className="w-full mt-2" variant="tertiary">
-          <Icon icon="devicon:google" />
-          Sign in with Google
-        </Button>
+        {/* Google sign-in */}
+        <button
+          id="signup-google"
+          type="button"
+          className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-border bg-background font-medium transition-colors hover:bg-surface-secondary disabled:cursor-not-allowed disabled:opacity-60"
+          onClick={handleGoogleSignIn}
+          disabled={isGoogleLoading}
+        >
+          {isGoogleLoading ? (
+            <>
+              <span
+                className="spinner"
+                style={{
+                  borderTopColor: "var(--color-brand-500)",
+                  borderColor: "var(--color-border)",
+                }}
+              />
+              Redirecting to Google…
+            </>
+          ) : (
+            <>
+              <Icon icon="devicon:google" width="19" />
+              Continue with Google
+            </>
+          )}
+        </button>
 
         <p className="mt-5 text-center text-sm text-muted">
           Don't have an account?{" "}
