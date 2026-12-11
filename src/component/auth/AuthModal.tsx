@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X } from "lucide-react";
+import { Eye, EyeOff, X } from "lucide-react";
 
 type AuthModalProps = {
   isOpen: boolean;
@@ -15,6 +15,7 @@ import { toast } from "react-toastify";
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState<boolean>(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -130,15 +131,32 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
             <label htmlFor="password" className="text-sm font-medium">
               Password
             </label>
+            <div className="relative">
 
-            <input
-              id="password"
-              name="password"
-              type="password"
-              placeholder="Enter your password"
-              required
-              className="w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-[#7656D6]"
-            />
+              <input
+                id="password"
+                name="password"
+                type={showPassword ? "text" : "password"}
+                placeholder="Enter your password"
+                required
+                className="w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-[#7656D6]"
+              />
+              <button
+                type="button"
+                onClick={() =>
+                  setShowPassword(!showPassword)
+                }
+                className="absolute right-4 top-3.5 text-slate-400"
+              >
+                {
+                  showPassword
+                    ?
+                    <EyeOff size={20} />
+                    :
+                    <Eye size={20} />
+                }
+              </button>
+            </div>
           </div>
 
           <button
