@@ -10,7 +10,8 @@ type AuthModalProps = {
 import { Button } from "@heroui/react";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
-import { signIn } from "@/lib/auth-client";
+import { authClient, signIn } from "@/lib/auth-client";
+import { toast } from "react-toastify";
 
 export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
@@ -44,6 +45,30 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
       // setErrors({ general: "Google sign-in failed. Please try again." });
       setIsGoogleLoading(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+
+    console.log({ email, password });
+
+    const result = await authClient.signIn.email({
+      email,
+      password,
+      callbackURL: "/",
+    });
+
+    if (result?.error) {
+      toast.error(result.error.message || "Login failed!");
+      return;
+    }
+
+    toast.success("Login successful!");
   };
 
   return (
@@ -85,7 +110,7 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
           </p>
         </div>
 
-        <form className="space-y-4 mb-2">
+        <form onSubmit={handleSubmit} className="space-y-4 mb-2">
           <div className="space-y-2">
             <label htmlFor="email" className="text-sm font-medium">
               Email address
@@ -93,8 +118,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
             <input
               id="email"
+              name="email"
               type="email"
               placeholder="Enter your email"
+              required
               className="w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-[#7656D6]"
             />
           </div>
@@ -106,8 +133,10 @@ export default function AuthModal({ isOpen, onClose }: AuthModalProps) {
 
             <input
               id="password"
+              name="password"
               type="password"
               placeholder="Enter your password"
+              required
               className="w-full rounded-lg border border-border bg-transparent px-4 py-3 text-sm outline-none transition-colors focus:border-[#7656D6]"
             />
           </div>
